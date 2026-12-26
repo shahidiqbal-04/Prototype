@@ -4,7 +4,7 @@ const Building = {
     const P = [], add = (fx, a, b, s) => P.push([fx, a, b, s]);
     const G = 480, F = [G, 366, 256, 158], cols = [150, 262, 392, 504];
     // ground
-    add('o', -1, -.5, `<rect y="${G}" width="680" height="80" fill="#c9d8f0"/><path d="M0 ${G}H680" stroke="#8ea6d0" stroke-width="2"/>`);
+    add('o', -1, -.5, `<rect x="-3000" y="${G}" width="6680" height="400" fill="#c9d8f0"/><path d="M-3000 ${G}H3680" stroke="#8ea6d0" stroke-width="2"/>`);
     // drawings
     const ln = (d, a) => add('d', a, a + .5, `<path d="${d}" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="2"/>`);
     ln(`M140 ${G}V158H520V${G}`, .0); ln(`M110 366H570M140 256H520M120 158H560`, .15); ln(`M262 ${G}V158M392 ${G}V158`, .25);
@@ -43,7 +43,7 @@ const Building = {
   },
   draw(svg, t) {
     const c = v => v < 0 ? 0 : v > 1 ? 1 : v;
-    svg.querySelectorAll('.bp').forEach((g, i) => {
+    (svg.bp ||= [...svg.querySelectorAll('.bp')]).forEach((g, i) => {
       const [fx, a, b] = this.p[i], k = c((t - a) / (b - a)), e = 1 - (1 - k) ** 3, n = g.firstElementChild;
       if (fx == 'd') { n.style.strokeDasharray = 1; n.style.strokeDashoffset = 1 - e; n.style.opacity = k ? 1 - .85 * c((t - 1.6) / .8) : 0; }
       else if (fx == 'y') n.style.transform = `scaleY(${e})`;
