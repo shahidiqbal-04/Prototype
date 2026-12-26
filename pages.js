@@ -3,7 +3,7 @@ const icon = {
   wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6A8.6 8.6 0 1 1 8.2 19.300z"/><path d="M9 8.200c-.6 3.200 3.300 7 6.700 6.600l.6-1.900-2.100-1-1 .9c-1-.5-1.700-1.200-2.200-2.200l.9-1-.9-2z" fill="currentColor" stroke="none"/></svg>'
 };
 const mark = (cls = '') => `<svg class="${cls}" viewBox="0 0 77 92" aria-hidden="true"><path fill-rule="evenodd" d="${LOGO_PLAIN}"/></svg>`;
-const logo = (a, b) => `<svg viewBox="0 0 274 92" role="img" aria-label="Fine Arc Construction (Pvt) Ltd"><path fill="${a}" fill-rule="evenodd" d="${LOGO_MARK}"/><path fill="${b}" fill-rule="evenodd" d="${LOGO_TEXT}"/></svg>`;
+const logo = () => `<svg viewBox="0 0 274 92" role="img" aria-label="Fine Arc Construction (Pvt) Ltd"><path fill="var(--brand)" fill-rule="evenodd" d="${LOGO_MARK}"/><path fill="var(--brand)" fill-rule="evenodd" d="${LOGO_TEXT}"/></svg>`;
 const digits = s => String(s || '').replace(/\D/g, ''), tel = s => 'tel:+' + digits(s), waLink = c => 'https://wa.me/' + digits(c.whatsapp || c.phone);
 const pic = (p, alt = '', par) => p ? `<img src="${esc(src(p))}" alt="${esc(alt)}"${par ? ' data-par' : ''}>` : `<div class="none">${mark()}</div>`;
 const NAV = [['home', 'Home'], ['about', 'About'], ['services', 'Services'], ['projects', 'Projects'], ['calculator', 'Calculator'], ['blog', 'Blog'], ['contact', 'Contact']];
@@ -39,14 +39,14 @@ const Pages = {
 <section class="build"><div class="wrap in2"><div class="steps">${STEPS.map(s => `<div class="step"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div><div class="stage">${Building.html()}<div class="meter"><i></i></div></div></div></section>
 <section class="tz"><div class="wrap tzg"><div class="tzc"><h2 data-r>How much material will your house need?</h2><p class="lead" data-r>Slide to your plot size. You get a planning estimate for a ground plus one gray structure.</p><div class="fld"><div class="top2"><label for="t-marla">Plot size</label><output id="tout">${Calc.size(Calc.s.marla)}</output></div><input type="range" id="t-marla" min="2" max="40" value="${Calc.s.marla}"></div><div id="tease">${Calc.tease()}</div><a class="btn" href="#calculator">Open the full calculator</a></div><svg id="iso" viewBox="0 0 640 420" role="img" aria-label="Drawing of a house on your plot"></svg></div></section>
 <section class="band"><div class="wrap"><div class="headrow"><h2 data-r>What we build</h2><a class="more" href="#services">All services</a></div><div class="bento">${sv.map((s, i) => `<a href="#service-${esc(s.id)}" data-r style="--d:${(i % 4) * .06}s">${pic((s.photos || [])[0], '')}<h3>${esc(s.title)}</h3><p>${esc(s.short)}</p></a>`).join('')}</div></div></section>
-${rs.length ? `<section class="band mint"><div class="wrap"><h2 data-r>What clients say</h2><div class="revs">${rs.map(review).join('')}</div></div></section>` : ''}
+${rs.length ? `<section class="band pale"><div class="wrap"><h2 data-r>What clients say</h2><div class="revs">${rs.map(review).join('')}</div></div></section>` : ''}
 ${bl.length ? `<section class="band"><div class="wrap"><div class="headrow"><h2 data-r>From the blog</h2><a class="more" href="#blog">All articles</a></div><div class="posts">${bl.map((p, i) => post(p, i)).join('')}</div></div></section>` : ''}${callBand()}`;
   },
   about() {
     const co = Store.doc('company');
     return `${head('About Fine Arc', 'Builders, planners and site teams based in PWD, Islamabad.', 'drawings')}
 <section class="band"><div class="wrap split"><p class="quote" data-r>“${esc(co.mission)}”</p><div class="frame" data-w style="aspect-ratio:4/3">${pic('site', 'The team praying together at the start of work on a new site')}</div></div></section>
-<section class="band mint"><div class="wrap"><h2 data-r>The team</h2><div class="team">${shown('team').map(mate).join('')}</div></div></section>
+<section class="band pale"><div class="wrap"><h2 data-r>The team</h2><div class="team">${shown('team').map(mate).join('')}</div></div></section>
 <section class="band"><div class="wrap"><h2 data-r>What you can count on</h2><ul class="why">${REASONS.map((r, i) => `<li data-r style="--d:${i * .07}s"><b>${r[0]}</b> ${r[1]}</li>`).join('')}</ul></div></section>${callBand()}`;
   },
   picker() {
@@ -58,7 +58,7 @@ ${bl.length ? `<section class="band"><div class="wrap"><div class="headrow"><h2 
     return `${head('Services', 'From a single roof to a multi-storey plaza, under one contractor.', 'bahria')}
 <section class="pick"><div class="wrap"><h2 data-r>Where are you starting from?</h2><div class="pgrid" id="picker">${this.picker()}</div></div></section>
 <section class="band"><div class="wrap"><h2 data-r style="margin-bottom:40px">Our services</h2><div class="stack">${sv.map((s, i) => `<article class="sheet s${i % 4}" style="--n:${i}"><div class="frame">${pic((s.photos || [])[0], '')}</div><div class="in"><h3>${esc(s.title)}</h3><p>${esc(s.short)}</p><ul>${lines(s.items).slice(0, 6).map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="#service-${esc(s.id)}">See how it works</a></div></article>`).join('')}</div></div></section>
-<section class="band mint"><div class="wrap"><h2 data-r>Included in every project</h2><ul class="why">${REASONS.map((r, i) => `<li data-r style="--d:${i * .07}s"><b>${r[0]}</b> ${r[1]}</li>`).join('')}</ul></div></section>
+<section class="band pale"><div class="wrap"><h2 data-r>Included in every project</h2><ul class="why">${REASONS.map((r, i) => `<li data-r style="--d:${i * .07}s"><b>${r[0]}</b> ${r[1]}</li>`).join('')}</ul></div></section>
 <section class="band"><div class="wrap split top"><h2 data-r>Common questions</h2><div>${FAQ.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>${callBand()}`;
   },
   service(id) {
@@ -69,7 +69,7 @@ ${bl.length ? `<section class="band"><div class="wrap"><div class="headrow"><h2 
 <section class="band"><div class="wrap split top"><h2 data-r>What we can do</h2><ul class="ticks">${lines(s.items).map((x, k) => `<li data-r style="--d:${k * .04}s">${esc(x)}</li>`).join('')}</ul></div></section>
 <section class="band dark"><div class="wrap"><h2 data-r>How it works</h2><ol class="flow">${steps(s.steps).map(([t, d], k) => `<li data-r style="--d:${k * .12}s"><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol></div></section>
 ${rel.length ? `<section class="band"><div class="wrap"><h2 data-r style="margin-bottom:36px">Work like this</h2><div class="grid ${rel.length == 1 ? 'one' : ''}">${rel.map(card).join('')}</div></div></section>` : ''}
-<section class="band mint"><div class="wrap"><h2 data-r style="margin-bottom:30px">Other services</h2><div class="bento three">${nx.map(x => `<a href="#service-${esc(x.id)}" data-r>${pic((x.photos || [])[0], '')}<h3>${esc(x.title)}</h3><p>${esc(x.short)}</p></a>`).join('')}</div></div></section>${callBand()}`;
+<section class="band pale"><div class="wrap"><h2 data-r style="margin-bottom:30px">Other services</h2><div class="bento three">${nx.map(x => `<a href="#service-${esc(x.id)}" data-r>${pic((x.photos || [])[0], '')}<h3>${esc(x.title)}</h3><p>${esc(x.short)}</p></a>`).join('')}</div></div></section>${callBand()}`;
   },
   projects() {
     const all = shown('projects'), cats = ['All', ...new Set(all.map(p => p.category))]; if (!cats.includes(UI.cat)) UI.cat = 'All';
@@ -81,7 +81,7 @@ ${rel.length ? `<section class="band"><div class="wrap"><h2 data-r style="margin
     const ps = shown('projects'), i = ps.findIndex(p => p.id == id), p = ps[i];
     if (!p) return `${head('Project not found', 'It may have been removed or hidden.')}<div class="wrap band"><a class="btn" href="#projects">All projects</a></div>`;
     const rows = [['Location', p.location], ['Status', [p.status, p.date].filter(Boolean).join(', ')], ...steps(p.specs)], nx = ps[(i + 1) % ps.length];
-    return `<header class="head tall">${pic((p.photos || [])[0], p.title)}<div class="wrap"><h1>${esc(p.title)}</h1><p>${esc([p.category, p.location].filter(Boolean).join(' · '))}</p></div></header><section class="band"><div class="wrap"><div class="pinfo"><div><p class="quote">${esc(p.summary)}</p><div class="acts"><a class="btn" href="#contact">Ask about a similar project</a><a class="btn line" href="#projects">All projects</a></div></div><dl class="specs">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${(p.photos || []).length > 1 ? `<div class="pics">${p.photos.slice(1).map(x => `<div class="frame" data-w>${pic(x, p.title)}</div>`).join('')}</div>` : ''}</div></section>${nx && nx != p ? `<section class="band mint"><div class="wrap split"><h2>Next project</h2>${card(nx)}</div></section>` : ''}`;
+    return `<header class="head tall">${pic((p.photos || [])[0], p.title)}<div class="wrap"><h1>${esc(p.title)}</h1><p>${esc([p.category, p.location].filter(Boolean).join(' · '))}</p></div></header><section class="band"><div class="wrap"><div class="pinfo"><div><p class="quote">${esc(p.summary)}</p><div class="acts"><a class="btn" href="#contact">Ask about a similar project</a><a class="btn line" href="#projects">All projects</a></div></div><dl class="specs">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${(p.photos || []).length > 1 ? `<div class="pics">${p.photos.slice(1).map(x => `<div class="frame" data-w>${pic(x, p.title)}</div>`).join('')}</div>` : ''}</div></section>${nx && nx != p ? `<section class="band pale"><div class="wrap split"><h2>Next project</h2>${card(nx)}</div></section>` : ''}`;
   },
   calculator() { return Calc.page(); },
   blog() {
@@ -96,7 +96,7 @@ ${rel.length ? `<section class="band"><div class="wrap"><h2 data-r style="margin
     const more = all.filter(x => x != p).slice(0, 3);
     return `<div class="read" id="read"></div><header class="head tall">${pic((p.photos || [])[0], '')}<div class="wrap"><h1>${esc(p.title)}</h1><p>${esc([p.category, day(p.date), mins(p)].filter(Boolean).join(' · '))}</p></div></header>
 <article class="band"><div class="wrap art"><div class="prose">${rich(p.body)}</div><aside><h3>Planning a build?</h3><p>See how much material your plot needs.</p><a class="btn" href="#calculator">Open the calculator</a></aside></div></article>
-${more.length ? `<section class="band mint"><div class="wrap"><h2 style="margin-bottom:32px">More articles</h2><div class="posts">${more.map((x, i) => post(x, i)).join('')}</div></div></section>` : ''}`;
+${more.length ? `<section class="band pale"><div class="wrap"><h2 style="margin-bottom:32px">More articles</h2><div class="posts">${more.map((x, i) => post(x, i)).join('')}</div></div></section>` : ''}`;
   },
   credits() {
     return `${head('Photo credits', 'Project and team photos belong to Fine Arc Construction. These others are used under free licences.', 'faisal')}<section class="band"><div class="wrap posts">${CREDITS.map(([im, t, who, lic, u]) => `<div><div class="frame" style="aspect-ratio:3/2">${pic(im, t)}</div><h3 style="margin-top:14px">${t}</h3><p>By ${who}, <a href="${u}" target="_blank" rel="noopener">Wikimedia Commons</a>. ${LICENSES[lic] ? `<a href="${LICENSES[lic]}" target="_blank" rel="noopener">${lic}</a>` : lic}, resized and cropped.</p></div>`).join('')}</div></section>`;
@@ -112,9 +112,9 @@ ${more.length ? `<section class="band mint"><div class="wrap"><h2 style="margin-
   },
   shell(page, body) {
     const c = Store.doc('contact'), cur = page.startsWith('project') ? 'projects' : page.startsWith('service') ? 'services' : page.startsWith('post') ? 'blog' : page;
-    return `<a class="skip" href="#main" data-act="skip">Skip to content</a><header class="top" id="top"><div class="wrap"><a class="logo" href="#home"><span class="lw">${logo('#8fe0c8', '#fff')}</span><span class="ld">${logo('#007a5a', '#0e1528')}</span></a><nav aria-label="Main">${NAV.map(([k, n]) => `<a href="#${k}"${k == cur ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><a class="btn" href="#contact">Book a call</a><button class="burger" data-act="menu" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></header>
+    return `<a class="skip" href="#main" data-act="skip">Skip to content</a><header class="top" id="top"><div class="wrap"><a class="logo" href="#home">${logo()}</a><nav aria-label="Main">${NAV.map(([k, n]) => `<a href="#${k}"${k == cur ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><a class="btn" href="#contact">Book a call</a><button class="burger" data-act="menu" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></header>
 <main id="main" tabindex="-1" style="outline:0">${body}</main>
-<footer class="site"><div class="wrap cols"><div><div class="logo" style="margin-bottom:18px">${logo('#1a9c82', '#fff')}</div><p style="max-width:32ch">Residential, commercial and industrial construction in Islamabad.</p></div><div><h3>Pages</h3>${NAV.map(([k, n]) => `<a href="#${k}">${n}</a>`).join('')}</div><div><h3>Services</h3>${shown('services').slice(0, 7).map(s => `<a href="#service-${esc(s.id)}">${esc(s.title)}</a>`).join('')}</div><div><h3>Contact</h3><a href="${tel(c.phone)}">${esc(c.phone)}</a><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><p style="padding:7px 0">${esc(c.address)}</p><div class="soc">${socials(c)}</div></div></div><div class="wrap base"><span>© ${new Date().getFullYear()} Fine Arc Construction Pvt. Limited</span><span><a href="#credits">Photo credits</a> &nbsp; <a href="#admin">Admin portal</a></span></div></footer>
+<footer class="site"><div class="wrap cols"><div><div class="logo" style="margin-bottom:18px">${logo()}</div><p style="max-width:32ch">Residential, commercial and industrial construction in Islamabad.</p></div><div><h3>Pages</h3>${NAV.map(([k, n]) => `<a href="#${k}">${n}</a>`).join('')}</div><div><h3>Services</h3>${shown('services').slice(0, 7).map(s => `<a href="#service-${esc(s.id)}">${esc(s.title)}</a>`).join('')}</div><div><h3>Contact</h3><a href="${tel(c.phone)}">${esc(c.phone)}</a><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><p style="padding:7px 0">${esc(c.address)}</p><div class="soc">${socials(c)}</div></div></div><div class="wrap base"><span>© ${new Date().getFullYear()} Fine Arc Construction Pvt. Limited</span><span><a href="#credits">Photo credits</a> &nbsp; <a href="#admin">Admin portal</a></span></div></footer>
 <a class="wa" href="${esc(waLink(c))}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon.wa}</a>`;
   }
 };

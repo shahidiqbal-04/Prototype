@@ -54,21 +54,21 @@ const Calc = {
     const poly = (pts, fill, extra = '') => `<polygon points="${pts.join(' ')}" fill="${fill}" ${extra}/>`;
     const box = (x, y, w, d, z, h, top, left, right) => poly([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)], left) + poly([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)], right) + poly([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], top);
     const cov = Math.max(.2, c / 100), hw = W * Math.min(.97, .72 + cov * .3), hd = Math.min(D * .97, W * D * cov / hw), hx = (W - hw) / 2, hy = (D - hd) * .35, H = 11;
-    let o = poly([P(-g, -g * .4), P(W + g, -g * .4), P(W + g, D + g), P(-g, D + g)], '#0b2a1f') + poly([P(-g, D + g * .36), P(W + g, D + g * .36), P(W + g, D + g * .84), P(-g, D + g * .84)], '#12382b');
-    o += poly([P(0, 0), P(W, 0), P(W, D), P(0, D)], '#1a9c82', 'fill-opacity=".55" stroke="#8fe0c8" stroke-width="1.5"');
-    o += poly([P(hx + hw * .55, hy + hd), P(hx + hw * .9, hy + hd), P(hx + hw * .9, D + g * .36), P(hx + hw * .55, D + g * .36)], '#cfe6d9');
+    let o = poly([P(-g, -g * .4), P(W + g, -g * .4), P(W + g, D + g), P(-g, D + g)], '#dfe9f9') + poly([P(-g, D + g * .36), P(W + g, D + g * .36), P(W + g, D + g * .84), P(-g, D + g * .84)], '#c5d5ee');
+    o += poly([P(0, 0), P(W, 0), P(W, D), P(0, D)], '#7fa3e4', 'fill-opacity=".55" stroke="var(--brand)" stroke-width="1.5"');
+    o += poly([P(hx + hw * .55, hy + hd), P(hx + hw * .9, hy + hd), P(hx + hw * .9, D + g * .36), P(hx + hw * .55, D + g * .36)], '#ffffff');
     const full = Math.floor(f + .001), part = f - full;
     for (let i = 0; i < Math.ceil(f - .001); i++) {
       const h = H * (i < full ? 1 : part), z = i * H, dark = i % 2;
-      o += box(hx, hy, hw, hd, z, h, '#f4faf6', dark ? '#dcebe2' : '#ebf5ee', dark ? '#9fc2b2' : '#b4d1c3');
+      o += box(hx, hy, hw, hd, z, h, '#ffffff', dark ? '#e3ebf8' : '#f2f6fd', dark ? '#a9bee2' : '#bfd0ec');
       if (h > H * .9) {
         const nx = Math.max(2, Math.round(hw / 13)), ny = Math.max(2, Math.round(hd / 15));
-        for (let j = 0; j < nx; j++) { const x0 = hx + hw * (j + .2) / nx, x1 = hx + hw * (j + .8) / nx, door = i == 0 && j == nx - 1; o += poly([P(x0, hy + hd, z + (door ? 0 : 3.4)), P(x1, hy + hd, z + (door ? 0 : 3.4)), P(x1, hy + hd, z + 8.6), P(x0, hy + hd, z + 8.6)], door ? '#007a5a' : '#ffe9b0'); }
-        for (let j = 0; j < ny; j++) { const y0 = hy + hd * (j + .25) / ny, y1 = hy + hd * (j + .75) / ny; o += poly([P(hx + hw, y0, z + 3.4), P(hx + hw, y1, z + 3.4), P(hx + hw, y1, z + 8.6), P(hx + hw, y0, z + 8.6)], '#27564a'); }
+        for (let j = 0; j < nx; j++) { const x0 = hx + hw * (j + .2) / nx, x1 = hx + hw * (j + .8) / nx, door = i == 0 && j == nx - 1; o += poly([P(x0, hy + hd, z + (door ? 0 : 3.4)), P(x1, hy + hd, z + (door ? 0 : 3.4)), P(x1, hy + hd, z + 8.6), P(x0, hy + hd, z + 8.6)], door ? 'var(--brand)' : '#ffdf94'); }
+        for (let j = 0; j < ny; j++) { const y0 = hy + hd * (j + .25) / ny, y1 = hy + hd * (j + .75) / ny; o += poly([P(hx + hw, y0, z + 3.4), P(hx + hw, y1, z + 3.4), P(hx + hw, y1, z + 8.6), P(hx + hw, y0, z + 8.6)], '#3a5698'); }
       }
-      o += box(hx - .8, hy - .8, hw + 1.6, hd + 1.6, z + h, 1.1, '#fff', '#cfe0d7', '#8fb3a3');
+      o += box(hx - .8, hy - .8, hw + 1.6, hd + 1.6, z + h, 1.1, '#fff', '#d3dff2', '#97aed8');
     }
-    const top = f * (H + .15) + 1; if (f > .9) o += box(hx + hw * .1, hy + hd * .08, hw * .32, hd * .16, top, 7, '#fff', '#dcebe2', '#9fc2b2');
+    const top = f * (H + .15) + 1; if (f > .9) o += box(hx + hw * .1, hy + hd * .08, hw * .32, hd * .16, top, 7, '#fff', '#e3ebf8', '#a9bee2');
     return o;
   },
   page() {

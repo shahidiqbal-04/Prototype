@@ -35,6 +35,10 @@ On GitHub Pages, admin changes are saved in the visitor's own browser only. Nobo
 | `main.js` | Page changes, clicks, forms and animation |
 | `site.css`, `admin.css` | Styles |
 
+## Colours
+
+The theme is light, with navy blue as the brand colour. Every colour is set at the top of `site.css`. To match the logo's exact navy, change `--brand` there and the `fill` in `img/icon.svg`.
+
 ## How the calculator works
 
 Covered area = plot size x percentage covered x floors. Each quantity is the covered area multiplied by a rate that can be changed in the admin portal under **Calculator**.
